@@ -1,0 +1,72 @@
+{
+  "name": "agente-encartes",
+  "productName": "Agente de Encartes",
+  "version": "1.0.0",
+  "description": "Assistente de captura, aprovação e divulgação de ofertas de supermercado",
+  "main": "src/main.js",
+  "author": "Agente de Encartes",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "server": "node src/standalone.js",
+    "test": "node --test test/*.test.js",
+    "dist:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "resedit": "^3.1.1"
+  },
+  "build": {
+    "appId": "br.com.agenteencartes.app",
+    "productName": "Agente de Encartes",
+    "copyright": "Agente de Encartes",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Agente-de-Encartes-${version}-win-${arch}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Agente de Encartes",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Agente-de-Encartes-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Agente-de-Encartes-Portatil-${version}.${ext}"
+    },
+    "afterPack": "build/afterPack.js"
+  }
+}
