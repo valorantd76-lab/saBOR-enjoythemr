@@ -13,7 +13,7 @@ export const transactionSchema = z.object({
   account_id: uuid,
   status: z.enum(["paid", "pending"]).default("paid"),
   payment_method: z
-    .union([z.enum(paymentMethods), z.literal(""), z.null(), z.undefined()])
+    .union([z.enum(paymentMethods), z.literal(""), z.null()]).optional()
     .transform((v) => (v ? v : null)),
   notes: optionalText(1000),
 });
@@ -52,7 +52,7 @@ export const creditCardSchema = z.object({
   name: text(60, "Nome"),
   brand: optionalText(40),
   last_digits: z
-    .union([z.string().regex(/^\d{4}$/, { message: "Informe 4 dígitos" }), z.literal(""), z.null(), z.undefined()])
+    .union([z.string().regex(/^\d{4}$/, { message: "Informe 4 dígitos" }), z.literal(""), z.null()]).optional()
     .transform((v) => (v ? v : null)),
   limit: money({ allowZero: true, label: "o limite" }),
   closing_day: day,
@@ -107,7 +107,7 @@ export const payBillSchema = z.object({
   amount: money(),
   paid_date: isoDate,
   payment_method: z
-    .union([z.enum(paymentMethods), z.literal(""), z.null(), z.undefined()])
+    .union([z.enum(paymentMethods), z.literal(""), z.null()]).optional()
     .transform((v) => (v ? v : null)),
 });
 export type PayBillInput = z.input<typeof payBillSchema>;

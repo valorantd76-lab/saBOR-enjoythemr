@@ -4,7 +4,7 @@ import { parseMoneyToCents } from "../money";
 
 export const uuid = z.uuid({ message: "Identificador inválido" });
 export const optionalUuid = z
-  .union([z.uuid(), z.literal(""), z.null(), z.undefined()])
+  .union([z.uuid(), z.literal(""), z.null()]).optional()
   .transform((v) => (v ? v : null));
 
 export const isoDate = z
@@ -12,7 +12,7 @@ export const isoDate = z
   .refine(isValidISODate, { message: "Data inválida" });
 
 export const optionalIsoDate = z
-  .union([z.string(), z.null(), z.undefined()])
+  .union([z.string(), z.null()]).optional()
   .transform((v) => (v ? v : null))
   .refine((v) => v === null || isValidISODate(v), { message: "Data inválida" });
 
@@ -27,7 +27,7 @@ export const text = (max: number, label = "Campo") =>
 
 export const optionalText = (max: number) =>
   z
-    .union([z.string(), z.null(), z.undefined()])
+    .union([z.string(), z.null()]).optional()
     .transform((v) => (v ? v.trim() : ""))
     .refine((v) => v.length <= max, { message: `Máximo de ${max} caracteres` })
     .transform((v) => (v ? v : null));

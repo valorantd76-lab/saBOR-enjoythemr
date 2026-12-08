@@ -23,7 +23,7 @@ export type ChangePasswordInput = z.input<typeof changePasswordSchema>;
 export const profileSchema = z.object({
   full_name: text(120, "Nome"),
   phone: z
-    .union([z.string().trim().max(30), z.null(), z.undefined()])
+    .union([z.string().trim().max(30), z.null()]).optional()
     .transform((v) => (v ? v : null)),
   timezone: z
     .string()

@@ -13,13 +13,13 @@ export const updateClientSchema = z.object({
   id: uuid,
   full_name: text(120, "Nome"),
   phone: z
-    .union([z.string().trim().max(30), z.null(), z.undefined()])
+    .union([z.string().trim().max(30), z.null()]).optional()
     .transform((v) => (v ? v : null)),
 });
 export type UpdateClientInput = z.input<typeof updateClientSchema>;
 
 const limit = z
-  .union([z.string(), z.number(), z.null(), z.undefined()])
+  .union([z.string(), z.number(), z.null()]).optional()
   .transform((v, ctx) => {
     if (v === null || v === undefined || v === "") return null;
     const n = Number(v);
@@ -46,7 +46,7 @@ export const planSchema = z.object({
   max_transactions_per_month: limit,
   max_goals: limit,
   features: z
-    .union([z.string(), z.null(), z.undefined()])
+    .union([z.string(), z.null()]).optional()
     .transform((v) =>
       (v ?? "")
         .split("\n")
@@ -71,18 +71,18 @@ export type SubscriptionInput = z.input<typeof subscriptionSchema>;
 export const settingsSchema = z.object({
   platform_name: text(60, "Nome da plataforma"),
   logo_url: z
-    .union([z.string().trim(), z.null(), z.undefined()])
+    .union([z.string().trim(), z.null()]).optional()
     .transform((v) => (v ? v : null))
     .refine((v) => v === null || /^https:\/\/[^\s"'<>]+$/.test(v) || /^\/[\w./-]+$/.test(v), {
       message: "Use uma URL https:// válida",
     }),
   primary_color: color,
   support_email: z
-    .union([z.email({ message: "E-mail inválido" }), z.literal(""), z.null(), z.undefined()])
+    .union([z.email({ message: "E-mail inválido" }), z.literal(""), z.null()]).optional()
     .transform((v) => (v ? v : null)),
   support_phone: optionalText(30),
   website_url: z
-    .union([z.string().trim(), z.null(), z.undefined()])
+    .union([z.string().trim(), z.null()]).optional()
     .transform((v) => (v ? v : null))
     .refine((v) => v === null || /^https?:\/\/[^\s"'<>]+$/.test(v), { message: "URL inválida" }),
   address: optionalText(300),
