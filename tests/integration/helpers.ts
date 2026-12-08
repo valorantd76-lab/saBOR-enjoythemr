@@ -62,9 +62,9 @@ export async function sql<T extends pg.QueryResultRow = pg.QueryResultRow>(text:
 }
 
 /** Lança se houver erro do Supabase; retorna data. */
-export function ok<T>(res: { data: T; error: unknown }): T {
+export function ok<T>(res: { data: T; error: unknown }): NonNullable<T> {
   if (res.error) throw res.error;
-  return res.data;
+  return res.data as NonNullable<T>;
 }
 
 /** Data de hoje (YYYY-MM-DD) no fuso padrão da plataforma. */

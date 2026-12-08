@@ -6,7 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "playwright test --trace off",
+    "test:all": "vitest run && playwright test --trace off",
+    "local:init": "node scripts/local-init.mjs",
+    "local:up": "docker compose -f supabase/docker/docker-compose.yml --env-file supabase/docker/.env up -d",
+    "local:down": "docker compose -f supabase/docker/docker-compose.yml --env-file supabase/docker/.env down",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:reset": "node scripts/db-reset.mjs",
+    "setup:admin": "node scripts/create-admin.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
@@ -46,5 +57,8 @@
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }
