@@ -20,9 +20,17 @@ export const getSession = cache(async (): Promise<SessionContext | null> => {
   return { userId: data.user.id, email: data.user.email ?? profile.email, profile: profile as Profile };
 });
 
+/** Status da assinatura do cliente (null = sem assinatura). */
+export const getSubscriptionStatus = cache(async (userId: string): Promise<string | null> => {
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.from("subscriptions").select("status").eq("user_id", userId).maybeSingle();
+  return (data?.status as string | undefined) ?? null;
+});
+
 function ensureUsable(session: SessionContext | null): SessionContext {
   if (!session) redirect("/login");
-  if (session.profile.status !== "active") redirect("/login?erro=suspenso");
+  // página própria (fora de /login, que redireciona usuários logados) evita laço de redirecionamento
+  if (session.profile.status !== "active") redirect("/conta-suspensa");
   return session;
 }
 
@@ -30,6 +38,7 @@ function ensureUsable(session: SessionContext | null): SessionContext {
 export async function requireClient(opts: { allowPasswordChange?: boolean } = {}): Promise<SessionContext> {
   const session = ensureUsable(await getSession());
   if (session.profile.role === "super_admin") redirect("/admin");
+  if ((await getSubscriptionStatus(session.userId)) === "suspended") redirect("/conta-suspensa");
   if (session.profile.must_change_password && !opts.allowPasswordChange) redirect("/trocar-senha");
   return session;
 }

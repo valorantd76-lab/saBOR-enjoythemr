@@ -2,11 +2,13 @@
 
 import * as DM from "@radix-ui/react-dropdown-menu";
 import Link from "next/link";
+import { useTransition } from "react";
 import { LogOut, UserRound } from "lucide-react";
 import { initials } from "@/lib/utils";
 import { signOutAction } from "@/server/actions/auth";
 
 export function UserMenu({ name, email, profileHref }: { name: string; email: string; profileHref?: string }) {
+  const [pending, startTransition] = useTransition();
   return (
     <DM.Root>
       <DM.Trigger
@@ -33,12 +35,13 @@ export function UserMenu({ name, email, profileHref }: { name: string; email: st
               </Link>
             </DM.Item>
           )}
-          <DM.Item asChild>
-            <form action={signOutAction}>
-              <button type="submit" className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-danger outline-none hover:bg-surface-2 focus:bg-surface-2">
-                <LogOut className="h-4 w-4" /> Sair
-              </button>
-            </form>
+          {/* chama a Server Action diretamente: um <form> dentro do item seria desmontado ao fechar o menu */}
+          <DM.Item
+            onSelect={() => startTransition(() => signOutAction())}
+            disabled={pending}
+            className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-sm text-danger outline-none hover:bg-surface-2 focus:bg-surface-2"
+          >
+            <LogOut className="h-4 w-4" /> Sair
           </DM.Item>
         </DM.Content>
       </DM.Portal>

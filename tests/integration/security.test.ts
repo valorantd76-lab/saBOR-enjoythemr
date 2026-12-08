@@ -188,3 +188,26 @@ describe("Isolamento de dados e permissões (RLS)", () => {
     await adminClient().storage.from("attachments").remove([`${a.id}/teste/comprovante.txt`]);
   });
 });
+
+describe("Criação de cliente pela API administrativa de autenticação", () => {
+  it("aplica troca de senha obrigatória e plano escolhido (app_metadata gravado após a inserção)", async () => {
+    const sb = adminClient();
+    const plan = ok(await sb.from("plans").select("id").eq("slug", "basico").single());
+    const { data, error } = await sb.auth.admin.createUser({
+      email: `meta-${Date.now()}@example.test`,
+      password: `Pw-${Date.now()}-Xy`,
+      email_confirm: true,
+      app_metadata: { must_change_password: true, plan_id: plan.id },
+    });
+    expect(error).toBeNull();
+    const id = data.user!.id;
+    try {
+      const profile = ok(await sb.from("profiles").select("must_change_password").eq("id", id).single());
+      expect(profile.must_change_password).toBe(true);
+      const sub = ok(await sb.from("subscriptions").select("plan_id").eq("user_id", id).single());
+      expect(sub.plan_id).toBe(plan.id);
+    } finally {
+      await sb.auth.admin.deleteUser(id);
+    }
+  });
+});

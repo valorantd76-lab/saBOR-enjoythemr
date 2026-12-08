@@ -52,13 +52,18 @@ export async function signInAction(input: unknown, next?: string): Promise<Actio
     return { ok: false, error: "E-mail ou senha inválidos." };
   }
 
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("role,status,must_change_password")
     .eq("id", data.user.id)
     .single();
 
-  if (!profile || profile.status !== "active") {
+  if (profileError || !profile) {
+    console.error("[login] perfil indisponível", profileError?.code, profileError?.message);
+    await supabase.auth.signOut();
+    return { ok: false, error: "Não foi possível entrar agora. Tente novamente em instantes." };
+  }
+  if (profile.status !== "active") {
     await supabase.auth.signOut();
     await recordLoginAttempt(email, ip, false);
     return { ok: false, error: "Sua conta está suspensa. Entre em contato com o suporte." };

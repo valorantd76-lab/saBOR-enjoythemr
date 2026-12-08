@@ -18,6 +18,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // não registrar argumentos de Server Actions no terminal (contêm senhas e dados financeiros)
+  logging: { serverFunctions: false },
   turbopack: {
     rules: {
       "*.css": {

@@ -47,16 +47,16 @@ services:
       GOTRUE_DISABLE_SIGNUP: "true"
       GOTRUE_JWT_ADMIN_ROLES: service_role
       GOTRUE_JWT_AUD: authenticated
-      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
       GOTRUE_JWT_EXP: 3600
+      # ainda necessário nesta versão do GoTrue: define o claim "role" = authenticated nos tokens
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
       GOTRUE_JWT_SECRET: ${JWT_SECRET}
       GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
       GOTRUE_MAILER_AUTOCONFIRM: "false"
       GOTRUE_PASSWORD_MIN_LENGTH: 8
       GOTRUE_SMTP_HOST: mailpit
       GOTRUE_SMTP_PORT: 1025
-      GOTRUE_SMTP_USER: local
-      GOTRUE_SMTP_PASS: local
+      # Mailpit local não exige autenticação (usuário/senha vazios = sem AUTH)
       GOTRUE_SMTP_ADMIN_EMAIL: no-reply@finance.local
       GOTRUE_SMTP_SENDER_NAME: Plataforma Financeira
       GOTRUE_MAILER_URLPATHS_INVITE: /auth/v1/verify
