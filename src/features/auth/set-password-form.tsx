@@ -24,8 +24,9 @@ export function SetPasswordForm({ hasSession }: { hasSession: boolean }) {
     const hash = new URLSearchParams(window.location.hash.slice(1));
     const at = hash.get("access_token");
     const rt = hash.get("refresh_token");
+    const fail = (msg: string | null) => queueMicrotask(() => setError(msg));
     if (hash.get("error_description")) {
-      setError(hash.get("error_description"));
+      fail(hash.get("error_description"));
       return;
     }
     if (at && rt) {
@@ -35,7 +36,7 @@ export function SetPasswordForm({ hasSession }: { hasSession: boolean }) {
         else setError(res.error);
       });
     } else {
-      setError("Link inválido ou expirado. Solicite um novo link de acesso.");
+      fail("Link inválido ou expirado. Solicite um novo link de acesso.");
     }
   }, [hasSession]);
 

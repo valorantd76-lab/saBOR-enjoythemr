@@ -103,7 +103,7 @@ export function TransactionsView({
   const sortBy = (col: TransactionFilters["sort"]) =>
     set({ ordem: col, dir: filters.sort === col && filters.dir === "desc" ? "asc" : "desc" });
 
-  const SortTh = ({ col, children, className }: { col: TransactionFilters["sort"]; children: string; className?: string }) => (
+  const sortTh = (col: TransactionFilters["sort"], children: string, className?: string) => (
     <Th className={className}>
       <button className="inline-flex items-center gap-1 uppercase hover:text-foreground" onClick={() => sortBy(col)} aria-label={`Ordenar por ${children}`}>
         {children}
@@ -195,12 +195,12 @@ export function TransactionsView({
           <Table data-testid="transactions-table">
             <THead>
               <tr>
-                <SortTh col="date">Data</SortTh>
-                <SortTh col="description">Descrição</SortTh>
+                {sortTh("date", "Data")}
+                {sortTh("description", "Descrição")}
                 <Th>Categoria</Th>
                 <Th>Conta / Cartão</Th>
                 <Th>Status</Th>
-                <SortTh col="amount" className="text-right">Valor</SortTh>
+                {sortTh("amount", "Valor", "text-right")}
                 <Th className="w-10"><span className="sr-only">Ações</span></Th>
               </tr>
             </THead>
